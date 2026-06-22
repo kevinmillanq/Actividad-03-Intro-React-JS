@@ -1,0 +1,143 @@
+$purple: #7c3aed;
+$purple-dark: #6d28d9;
+$red: #ef4444;
+$gray-light: #f1f5f9;
+$gray-border: #e2e8f0;
+
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: $gray-light;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  background: white;
+  border-radius: 2rem;
+  padding: 2rem 2.5rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+  width: 100%;
+  max-width: 500px;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 1.2rem;
+  color: #0b1120;
+}
+
+.input-group {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+
+  input {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    border: 1px solid $gray-border;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border 0.2s;
+
+    &:focus {
+      border-color: $purple;
+    }
+  }
+
+  button {
+    background: $purple;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+
+    &:hover:not(:disabled) {
+      background: $purple-dark;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.task-list {
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid $gray-border;
+  }
+
+  .task-info {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex: 1;
+  }
+
+  input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: $purple;
+    cursor: pointer;
+  }
+
+  .done {
+    text-decoration: line-through;
+    color: #94a3b8;
+  }
+}
+
+.empty-msg {
+  color: #94a3b8;
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+.clear-btn {
+  background: transparent;
+  border: 1px solid $red;
+  color: $red;
+  border-radius: 30px;
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  margin-top: 0.8rem;
+  width: 100%;
+  transition: all 0.2s;
+
+  &:hover {
+    background: $red;
+    color: white;
+  }
+}
+
+.edit-input {
+  width: 100%;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid $purple;
+  border-radius: 5px;
+  outline: none;
+  font-size: 0.95rem;
+}
